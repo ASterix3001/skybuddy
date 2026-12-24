@@ -75,7 +75,7 @@ public final class SkyBuddyClient implements ClientModInitializer {
         SkyBuddyConfig.offsetX = Math.max(-300, Math.min(300, SkyBuddyConfig.offsetX + dx));
         SkyBuddyConfig.offsetY = Math.max(-200, Math.min(200, SkyBuddyConfig.offsetY + dy));
         SkyBuddyConfig.save();
-        source.sendFeedback(Component.literal("§bSkyBuddy HUD position updated."));
+        source.sendFeedback(Component.literal("§bSkyBuddy follower position updated."));
         return 1;
     }
 
@@ -108,14 +108,15 @@ public final class SkyBuddyClient implements ClientModInitializer {
         }
 
         float yaw = client.player.getYRot() * ((float) Math.PI / 180.0F);
-        double behindX = -Math.sin(yaw) * 1.25;
-        double behindZ = Math.cos(yaw) * 1.25;
-        double sideX = Math.cos(yaw) * 0.65;
-        double sideZ = Math.sin(yaw) * 0.65;
+        double spacing = SkyBuddyConfig.scale / 100.0;
+        double behindX = -Math.sin(yaw) * 1.25 * spacing;
+        double behindZ = Math.cos(yaw) * 1.25 * spacing;
+        double sideX = Math.cos(yaw) * (0.65 + SkyBuddyConfig.offsetX * 0.01);
+        double sideZ = Math.sin(yaw) * (0.65 + SkyBuddyConfig.offsetX * 0.01);
         double bob = Math.sin(client.player.tickCount * 0.12) * 0.12;
         follower.setPos(
                 client.player.getX() + behindX + sideX,
-                client.player.getY() + 0.35 + bob,
+                client.player.getY() + 0.35 + bob + SkyBuddyConfig.offsetY * 0.01,
                 client.player.getZ() + behindZ + sideZ
         );
         follower.setYRot(client.player.getYRot());
