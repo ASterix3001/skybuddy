@@ -24,7 +24,7 @@ public final class SkyBuddyDragonRenderer {
             double x = player.getX() - Math.sin(yaw) * distance + Math.cos(yaw) * 0.88;
             double z = player.getZ() + Math.cos(yaw) * distance + Math.sin(yaw) * 0.88;
 
-            float time = player.tickCount + context.tickCounter().getGameTimeDeltaPartialTick(false);
+            float time = player.tickCount;
             float bob = (float) Math.sin(time * 0.085F) * 0.075F;
             float sway = (float) Math.sin(time * 0.055F) * 0.045F;
             double y = player.getY() + 0.85 + bob;
