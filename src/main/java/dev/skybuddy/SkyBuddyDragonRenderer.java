@@ -8,133 +8,66 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.world.phys.Vec3;
 
-/** Client-only cosmetic elf companion. No fake entities are ever inserted into multiplayer worlds. */
+/** Client-only floating pixel robot companion. Never inserts an entity into multiplayer worlds. */
 public final class SkyBuddyDragonRenderer {
     private SkyBuddyDragonRenderer() {}
-
     public static void register() {
         LevelRenderEvents.AFTER_SOLID_FEATURES.register(context -> {
-            Minecraft client = Minecraft.getInstance();
-            if (!SkyBuddyConfig.enabled || client.player == null || client.level == null) return;
-
-            var player = client.player;
-            Vec3 camera = client.gameRenderer.mainCamera().position();
-            float yaw = player.getYRot() * ((float) Math.PI / 180.0F);
-            double distance = 1.45 * SkyBuddyConfig.scale / 100.0;
-            double x = player.getX() - Math.sin(yaw) * distance + Math.cos(yaw) * 0.88;
-            double z = player.getZ() + Math.cos(yaw) * distance + Math.sin(yaw) * 0.88;
-            double y = player.getY() + 0.43;
-
-            PoseStack stack = context.poseStack();
+            Minecraft client=Minecraft.getInstance();
+            if(!SkyBuddyConfig.enabled||client.player==null||client.level==null)return;
+            var player=client.player;
+            Vec3 camera=client.gameRenderer.mainCamera().position();
+            float yaw=player.getYRot()*((float)Math.PI/180.0F);
+            double distance=1.45*SkyBuddyConfig.scale/100.0;
+            double x=player.getX()-Math.sin(yaw)*distance+Math.cos(yaw)*0.88;
+            double z=player.getZ()+Math.cos(yaw)*distance+Math.sin(yaw)*0.88;
+            float time=player.tickCount+client.getTimer().getGameTimeDeltaPartialTick(false);
+            double y=player.getY()+0.85+Math.sin(time*0.09F)*0.075;
+            PoseStack stack=context.poseStack();
             stack.pushPose();
-            stack.translate(x - camera.x, y - camera.y, z - camera.z);
+            stack.translate(x-camera.x,y-camera.y,z-camera.z);
             stack.mulPose(Axis.YP.rotation(-yaw));
-            stack.scale(0.82F, 0.82F, 0.82F);
-
-            float time = player.tickCount;
-            float step = (float) Math.sin(time * 0.34F) * (player.getDeltaMovement().horizontalDistanceSqr() > 0.0025 ? 0.045F : 0.006F);
-            context.submitNodeCollector().submitCustomGeometry(
-                    stack, RenderTypes.debugFilledBox(),
-                    (pose, out) -> drawElf(pose, out, step, SkyBuddyConfig.buddyColor)
-            );
+            stack.scale(0.78F,0.78F,0.78F);
+            context.submitNodeCollector().submitCustomGeometry(stack,RenderTypes.debugFilledBox(),
+                    (pose,out)->drawRobot(pose,out,SkyBuddyConfig.buddyColor));
             stack.popPose();
         });
     }
 
-    private static void drawElf(PoseStack.Pose pose, VertexConsumer out, float step, int accent) {
-        int tunic = 0xFF55A66B;
-        int tunicLight = 0xFF83C98A;
-        int skin = 0xFFFFC99F;
-        int skinShadow = 0xFFCF936F;
-        int hair = 0xFF70452F;
-        int boots = 0xFF68442F;
-        int eye = 0xFF34251F;
-        int shine = 0xFFFFFFFF;
-
-        // A compact, upright silhouette: round belly, short legs, and a large friendly head.
-        ellipsoid(pose, out, 0, 0.02F, 0.00F, 0.285F, 0.265F, 0.235F, tunic, 12, 7);
-        ellipsoid(pose, out, 0, -0.035F, 0.205F, 0.19F, 0.16F, 0.075F, tunicLight, 10, 6);
-        ellipsoid(pose, out, 0, 0.47F, 0.035F, 0.285F, 0.285F, 0.245F, skin, 12, 8);
-
-        // Short pointed ears with rounded bases.
-        ellipsoid(pose, out, -0.315F, 0.475F, 0.015F, 0.105F, 0.070F, 0.075F, skin, 10, 6);
-        ellipsoid(pose, out, 0.315F, 0.475F, 0.015F, 0.105F, 0.070F, 0.075F, skin, 10, 6);
-        triangle(pose, out, -0.36F, 0.49F, 0.025F, -0.54F, 0.58F, 0.00F, -0.34F, 0.43F, 0.035F, skin);
-        triangle(pose, out, 0.36F, 0.49F, 0.025F, 0.54F, 0.58F, 0.00F, 0.34F, 0.43F, 0.035F, skin);
-        triangle(pose, out, -0.37F, 0.49F, 0.045F, -0.49F, 0.55F, 0.025F, -0.35F, 0.455F, 0.05F, skinShadow);
-        triangle(pose, out, 0.37F, 0.49F, 0.045F, 0.49F, 0.55F, 0.025F, 0.35F, 0.455F, 0.05F, skinShadow);
-
-        // Fluffy hair framing the face and a little pointed green elf cap.
-        ellipsoid(pose, out, 0, 0.69F, -0.025F, 0.285F, 0.12F, 0.235F, hair, 10, 5);
-        ellipsoid(pose, out, -0.20F, 0.49F, -0.12F, 0.10F, 0.20F, 0.12F, hair, 8, 5);
-        ellipsoid(pose, out, 0.20F, 0.49F, -0.12F, 0.10F, 0.20F, 0.12F, hair, 8, 5);
-        ellipsoid(pose, out, 0, 0.735F, 0.005F, 0.245F, 0.095F, 0.205F, accent, 10, 5);
-        ellipsoid(pose, out, 0, 0.84F, -0.025F, 0.13F, 0.15F, 0.12F, accent, 9, 5);
-        ellipsoid(pose, out, 0, 0.955F, -0.055F, 0.045F, 0.09F, 0.045F, accent, 8, 4);
-
-        // Big friendly eyes, tiny nose, and rosy cheeks.
-        ellipsoid(pose, out, -0.105F, 0.50F, 0.269F, 0.047F, 0.061F, 0.025F, eye, 10, 6);
-        ellipsoid(pose, out, 0.105F, 0.50F, 0.269F, 0.047F, 0.061F, 0.025F, eye, 10, 6);
-        ellipsoid(pose, out, -0.117F, 0.523F, 0.279F, 0.014F, 0.018F, 0.009F, shine, 6, 4);
-        ellipsoid(pose, out, 0.093F, 0.523F, 0.279F, 0.014F, 0.018F, 0.009F, shine, 6, 4);
-        ellipsoid(pose, out, 0, 0.425F, 0.278F, 0.025F, 0.022F, 0.018F, skinShadow, 6, 4);
-        ellipsoid(pose, out, -0.19F, 0.405F, 0.225F, 0.055F, 0.028F, 0.018F, 0xFFFFA6A6, 7, 4);
-        ellipsoid(pose, out, 0.19F, 0.405F, 0.225F, 0.055F, 0.028F, 0.018F, 0xFFFFA6A6, 7, 4);
-
-        // Short rounded arms and hands.
-        ellipsoid(pose, out, -0.30F, 0.06F + step, 0.00F, 0.105F, 0.18F, 0.12F, tunic, 8, 5);
-        ellipsoid(pose, out, 0.30F, 0.06F - step, 0.00F, 0.105F, 0.18F, 0.12F, tunic, 8, 5);
-        ellipsoid(pose, out, -0.31F, -0.105F + step, 0.035F, 0.075F, 0.075F, 0.08F, skin, 8, 5);
-        ellipsoid(pose, out, 0.31F, -0.105F - step, 0.035F, 0.075F, 0.075F, 0.08F, skin, 8, 5);
-
-        // Two stubby legs and boots, always pointing down: the elf stands on the ground.
-        ellipsoid(pose, out, -0.13F, -0.255F + step, 0.015F, 0.095F, 0.14F, 0.10F, tunic, 8, 5);
-        ellipsoid(pose, out, 0.13F, -0.255F - step, 0.015F, 0.095F, 0.14F, 0.10F, tunic, 8, 5);
-        ellipsoid(pose, out, -0.13F, -0.365F + step, 0.065F, 0.105F, 0.065F, 0.14F, boots, 8, 5);
-        ellipsoid(pose, out, 0.13F, -0.365F - step, 0.065F, 0.105F, 0.065F, 0.14F, boots, 8, 5);
+    private static void drawRobot(PoseStack.Pose p,VertexConsumer v,int accent){
+        int metal=0xFF8299A8,light=0xFFB9CBD5,dark=0xFF405766,black=0xFF172B39,glow=0xFF42E8FF;
+        // Oversized square head and compact, chunky body; front is +Z.
+        cube(p,v,-0.29F,0.36F,-0.22F,0.29F,0.90F,0.22F,metal);
+        cube(p,v,-0.24F,0.42F,0.205F,0.24F,0.84F,0.245F,light);
+        cube(p,v,-0.17F,0.60F,0.249F,-0.055F,0.70F,0.27F,glow);
+        cube(p,v,0.055F,0.60F,0.249F,0.17F,0.70F,0.27F,glow);
+        cube(p,v,-0.08F,0.48F,0.25F,0.08F,0.515F,0.27F,dark);
+        cube(p,v,-0.36F,0.57F,-0.08F,-0.29F,0.73F,0.08F,dark);
+        cube(p,v,0.29F,0.57F,-0.08F,0.36F,0.73F,0.08F,dark);
+        cube(p,v,-0.21F,-0.10F,-0.17F,0.21F,0.34F,0.17F,dark);
+        cube(p,v,-0.18F,-0.06F,0.175F,0.18F,0.28F,0.205F,accent);
+        cube(p,v,-0.075F,0.04F,0.207F,0.075F,0.18F,0.225F,glow);
+        cube(p,v,-0.39F,-0.04F,-0.08F,-0.22F,0.24F,0.09F,metal);
+        cube(p,v,0.22F,-0.04F,-0.08F,0.39F,0.24F,0.09F,metal);
+        cube(p,v,-0.18F,-0.31F,-0.12F,-0.035F,-0.09F,0.12F,metal);
+        cube(p,v,0.035F,-0.31F,-0.12F,0.18F,-0.09F,0.12F,metal);
+        cube(p,v,-0.21F,-0.34F,-0.13F,-0.02F,-0.29F,0.15F,glow);
+        cube(p,v,0.02F,-0.34F,-0.13F,0.21F,-0.29F,0.15F,glow);
+        // Small antenna.
+        cube(p,v,-0.035F,0.90F,-0.035F,0.035F,1.00F,0.035F,dark);
+        cube(p,v,-0.075F,1.00F,-0.075F,0.075F,1.075F,0.075F,glow);
     }
 
-    private static void triangle(PoseStack.Pose pose, VertexConsumer out,
-                                 float ax, float ay, float az, float bx, float by, float bz,
-                                 float cx, float cy, float cz, int color) {
-        out.addVertex(pose, ax, ay, az).setColor(color);
-        out.addVertex(pose, bx, by, bz).setColor(color);
-        out.addVertex(pose, cx, cy, cz).setColor(color);
+    private static void cube(PoseStack.Pose p,VertexConsumer v,float x0,float y0,float z0,float x1,float y1,float z1,int c){
+        face(p,v,x0,y0,z1,x1,y0,z1,x1,y1,z1,x0,y1,z1,c);
+        face(p,v,x1,y0,z0,x0,y0,z0,x0,y1,z0,x1,y1,z0,c);
+        face(p,v,x0,y0,z0,x0,y0,z1,x0,y1,z1,x0,y1,z0,c);
+        face(p,v,x1,y0,z1,x1,y0,z0,x1,y1,z0,x1,y1,z1,c);
+        face(p,v,x0,y1,z1,x1,y1,z1,x1,y1,z0,x0,y1,z0,c);
+        face(p,v,x0,y0,z0,x1,y0,z0,x1,y0,z1,x0,y0,z1,c);
     }
-
-    /** Low-poly smooth ellipsoid, much softer than the old collection of cubes. */
-    private static void ellipsoid(PoseStack.Pose pose, VertexConsumer out,
-                                  float cx, float cy, float cz, float rx, float ry, float rz,
-                                  int color, int segments, int rings) {
-        for (int ring = 0; ring < rings; ring++) {
-            double a0 = -Math.PI / 2.0 + Math.PI * ring / rings;
-            double a1 = -Math.PI / 2.0 + Math.PI * (ring + 1) / rings;
-            for (int i = 0; i < segments; i++) {
-                double b0 = Math.PI * 2.0 * i / segments;
-                double b1 = Math.PI * 2.0 * (i + 1) / segments;
-                float ax = cx + rx * (float)(Math.cos(a0) * Math.cos(b0));
-                float ay = cy + ry * (float)Math.sin(a0);
-                float az = cz + rz * (float)(Math.cos(a0) * Math.sin(b0));
-                float bx = cx + rx * (float)(Math.cos(a0) * Math.cos(b1));
-                float by = ay;
-                float bz = cz + rz * (float)(Math.cos(a0) * Math.sin(b1));
-                float cx2 = cx + rx * (float)(Math.cos(a1) * Math.cos(b1));
-                float cy2 = cy + ry * (float)Math.sin(a1);
-                float cz2 = cz + rz * (float)(Math.cos(a1) * Math.sin(b1));
-                float dx = cx + rx * (float)(Math.cos(a1) * Math.cos(b0));
-                float dy = cy2;
-                float dz = cz + rz * (float)(Math.cos(a1) * Math.sin(b0));
-                quad(pose, out, ax,ay,az, bx,by,bz, cx2,cy2,cz2, dx,dy,dz, color);
-            }
-        }
-    }
-
-    private static void quad(PoseStack.Pose pose, VertexConsumer out,
-                             float ax, float ay, float az, float bx, float by, float bz,
-                             float cx, float cy, float cz, float dx, float dy, float dz, int color) {
-        out.addVertex(pose, ax, ay, az).setColor(color);
-        out.addVertex(pose, bx, by, bz).setColor(color);
-        out.addVertex(pose, cx, cy, cz).setColor(color);
-        out.addVertex(pose, dx, dy, dz).setColor(color);
+    private static void face(PoseStack.Pose p,VertexConsumer v,float ax,float ay,float az,float bx,float by,float bz,float cx,float cy,float cz,float dx,float dy,float dz,int color){
+        v.addVertex(p,ax,ay,az).setColor(color);v.addVertex(p,bx,by,bz).setColor(color);
+        v.addVertex(p,cx,cy,cz).setColor(color);v.addVertex(p,dx,dy,dz).setColor(color);
     }
 }
