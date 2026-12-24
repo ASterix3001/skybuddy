@@ -50,7 +50,7 @@ public final class SkyBuddyScreen extends Screen {
         } else {
             g.text(font, "Buddy visibility: " + (SkyBuddyConfig.enabled ? "ON" : "OFF"), cx - 122, cy - 48, 0xFFFFFFFF);
             g.text(font, "Backpack shortcut: " + (SkyBuddyConfig.backpackShortcut ? "ON" : "OFF"), cx - 122, cy - 18, 0xFFFFFFFF);
-            g.text(font, "Buddy size: " + SkyBuddyConfig.scale + "%", cx - 122, cy + 12, 0xFFFFFFFF);
+            g.text(font, "Follow spacing: " + SkyBuddyConfig.scale + "%", cx - 122, cy + 12, 0xFFFFFFFF);
             g.text(font, "Skin: " + SkyBuddyConfig.skin, cx - 122, cy + 42, 0xFFFFFFFF);
             button(g, cx + 74, cy - 58, cx + 130, cy - 32, "Toggle", 0xFF345D78);
             button(g, cx + 74, cy - 28, cx + 130, cy - 2, "Toggle", 0xFF345D78);
