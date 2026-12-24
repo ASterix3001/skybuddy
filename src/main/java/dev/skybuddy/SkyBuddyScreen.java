@@ -40,12 +40,12 @@ public final class SkyBuddyScreen extends Screen {
         if (!settings) {
             g.centeredText(font, "✦", cx, cy - 12, SkyBuddyConfig.buddyColor);
             g.centeredText(font, "Your little sidekick", cx, cy + 8, 0xFFDAE8F7);
-            button(g, cx - 132, cy - 55, cx - 12, cy - 23, "Backpack", 0xFF345D78);
-            button(g, cx + 12, cy - 55, cx + 132, cy - 23, "Bazaar", 0xFF345D78);
-            button(g, cx - 132, cy - 15, cx - 12, cy + 17, "Profile", 0xFF345D78);
-            button(g, cx + 12, cy - 15, cx + 132, cy + 17, "Skills", 0xFF345D78);
-            button(g, cx - 132, cy + 25, cx - 12, cy + 57, "Fast Travel", 0xFF345D78);
-            button(g, cx + 12, cy + 25, cx + 132, cy + 57, "Settings", 0xFF52617E);
+            button(g, cx - 50, cy - 62, cx + 50, cy - 34, "Backpack", 0xFF345D78);
+            button(g, cx + 54, cy - 30, cx + 144, cy - 2, "Bazaar", 0xFF345D78);
+            button(g, cx + 54, cy + 10, cx + 144, cy + 38, "Profile", 0xFF345D78);
+            button(g, cx - 50, cy + 48, cx + 50, cy + 76, "Skills", 0xFF345D78);
+            button(g, cx - 144, cy + 10, cx - 54, cy + 38, "Fast Travel", 0xFF345D78);
+            button(g, cx - 144, cy - 30, cx - 54, cy - 2, "Settings", 0xFF52617E);
             g.centeredText(font, "Click an option • Esc to close", cx, cy + 83, 0xFF9EADC0);
         } else {
             g.text(font, "Buddy visibility: " + (SkyBuddyConfig.enabled ? "ON" : "OFF"), cx - 122, cy - 48, 0xFFFFFFFF);
@@ -79,12 +79,12 @@ public final class SkyBuddyScreen extends Screen {
         int cx = width / 2;
         int cy = height / 2;
         if (!settings) {
-            if (inside(x, y, cx - 132, cy - 55, cx - 12, cy - 23)) runShortcut("storage");
-            else if (inside(x, y, cx + 12, cy - 55, cx + 132, cy - 23)) runShortcut("bz");
-            else if (inside(x, y, cx - 132, cy - 15, cx - 12, cy + 17)) runShortcut("profile");
-            else if (inside(x, y, cx + 12, cy - 15, cx + 132, cy + 17)) runShortcut("skills");
-            else if (inside(x, y, cx - 132, cy + 25, cx - 12, cy + 57)) runShortcut("warp");
-            else if (inside(x, y, cx + 12, cy + 25, cx + 132, cy + 57)) settings = true;
+            if (inside(x, y, cx - 50, cy - 62, cx + 50, cy - 34)) runShortcut("storage");
+            else if (inside(x, y, cx + 54, cy - 30, cx + 144, cy - 2)) runShortcut("bz");
+            else if (inside(x, y, cx + 54, cy + 10, cx + 144, cy + 38)) runShortcut("profile");
+            else if (inside(x, y, cx - 50, cy + 48, cx + 50, cy + 76)) runShortcut("skills");
+            else if (inside(x, y, cx - 144, cy + 10, cx - 54, cy + 38)) runShortcut("warp");
+            else if (inside(x, y, cx - 144, cy - 30, cx - 54, cy - 2)) settings = true;
         } else {
             if (inside(x, y, cx + 74, cy - 58, cx + 130, cy - 32)) SkyBuddyConfig.enabled = !SkyBuddyConfig.enabled;
             else if (inside(x, y, cx + 74, cy - 28, cx + 130, cy - 2)) SkyBuddyConfig.backpackShortcut = !SkyBuddyConfig.backpackShortcut;
