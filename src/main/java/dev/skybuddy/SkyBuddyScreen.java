@@ -51,8 +51,7 @@ public final class SkyBuddyScreen extends Screen {
             menuButton(g, x1, y2, x1 + 135, y2 + 40, "◉  Profile", 0xFF245A78);
             menuButton(g, x2, y2, x2 + 135, y2 + 40, "⚔  Skills", 0xFF245A78);
             menuButton(g, x1, y3, x1 + 135, y3 + 40, "⌖  Fast Travel", 0xFF245A78);
-            menuButton(g, x2, y3, x2 + 135, y3 + 40, "⚙  Settings", 0xFF465878);
-            g.centeredText(font, "Click a tile  •  ESC to close", cx + 72, cy + 94, 0xFF9FB5CA);
+            g.centeredText(font, "Settings: /skybuddysettings  •  ESC to close", cx + 72, cy + 94, 0xFF9FB5CA);
         } else {
             card(g, cx - 185, cy - 70, cx + 185, cy + 88, 0xFF172B43);
             settingRow(g, cx - 160, cy - 48, "Dragon companion", SkyBuddyConfig.enabled ? "ON" : "OFF",
@@ -107,7 +106,6 @@ public final class SkyBuddyScreen extends Screen {
             else if (inside(x,y,x1,y2,x1+135,y2+40)) runShortcut("profile");
             else if (inside(x,y,x2,y2,x2+135,y2+40)) runShortcut("skills");
             else if (inside(x,y,x1,y3,x1+135,y3+40)) runShortcut("warp");
-            else if (inside(x,y,x2,y3,x2+135,y3+40)) settings = true;
             else if (inside(x,y,cx-54,cy+103,cx+54,cy+125)) onClose();
         } else {
             if (inside(x,y,cx+88,cy-58,cx+160,cy-34)) SkyBuddyConfig.enabled = !SkyBuddyConfig.enabled;
