@@ -109,6 +109,7 @@ public final class SkyBuddyScreen extends Screen {
 
     private void runShortcut(String command) {
         if (command.equals("storage") && !SkyBuddyConfig.backpackShortcut) {
+            onClose();
             return;
         }
         if (Minecraft.getInstance().player != null) {
