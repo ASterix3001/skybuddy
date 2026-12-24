@@ -1,39 +1,47 @@
 package dev.skybuddy;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.KeyMapping;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 /**
- * SkyBuddy's initial client-side implementation.
- * This milestone is client-only and does not automate gameplay or send packets.
+ * SkyBuddy client entry point.
+ * Commands are executed locally; no server packets or gameplay automation are used.
  */
 public final class SkyBuddyClient implements ClientModInitializer {
-    private static KeyMapping toggleKey;
     private static boolean enabled = true;
 
     @Override
     public void onInitializeClient() {
-        toggleKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.skybuddy.toggle",
-                GLFW.GLFW_KEY_B,
-                KeyMapping.Category.MISC
-        ));
-
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (toggleKey.consumeClick()) {
-                enabled = !enabled;
-                if (client.player != null) {
-                    client.player.displayClientMessage(
-                            Component.literal(enabled ? "§aSkyBuddy enabled" : "§cSkyBuddy hidden"),
-                            true
-                    );
-                }
-            }
-        });
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) ->
+                dispatcher.register(ClientCommands.literal("skybuddy")
+                        .executes(context -> {
+                            enabled = true;
+                            context.getSource().sendFeedback(Component.literal(
+                                    "§bSkyBuddy §7is enabled. The companion menu is coming soon."
+                            ));
+                            return 1;
+                        })
+                        .then(ClientCommands.literal("on").executes(context -> {
+                            enabled = true;
+                            context.getSource().sendFeedback(Component.literal("§aSkyBuddy enabled."));
+                            return 1;
+                        }))
+                        .then(ClientCommands.literal("off").executes(context -> {
+                            enabled = false;
+                            context.getSource().sendFeedback(Component.literal("§cSkyBuddy disabled."));
+                            return 1;
+                        }))
+                        .then(ClientCommands.literal("toggle").executes(context -> {
+                            enabled = !enabled;
+                            context.getSource().sendFeedback(Component.literal(
+                                    enabled ? "§aSkyBuddy enabled." : "§cSkyBuddy disabled."
+                            ));
+                            return 1;
+                        }))
+                )
+        );
     }
 
     public static boolean isEnabled() {
