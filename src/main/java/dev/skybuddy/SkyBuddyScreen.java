@@ -46,12 +46,14 @@ public final class SkyBuddyScreen extends Screen {
             g.centeredText(font, SkyBuddyConfig.enabled ? "FOLLOWING YOU" : "RESTING",
                     cx, cy + 47, SkyBuddyConfig.enabled ? 0xFF79E6B0 : 0xFFFFB36B);
             if (elfMenuOpen) {
-                menuButton(g, cx - 212, cy - 67, cx - 106, cy - 31, "▣  Backpack", 0xFF245A78);
-                menuButton(g, cx + 106, cy - 67, cx + 212, cy - 31, "✦  Bazaar", 0xFF245A78);
-                menuButton(g, cx - 212, cy - 18, cx - 106, cy + 18, "✿  Collection", 0xFF245A78);
-                menuButton(g, cx + 106, cy - 18, cx + 212, cy + 18, "♥  Pets", 0xFF245A78);
-                menuButton(g, cx - 212, cy + 31, cx - 106, cy + 67, "⚔  Skills", 0xFF245A78);
-                menuButton(g, cx + 106, cy + 31, cx + 212, cy + 67, "⌖  Fast Travel", 0xFF245A78);
+                menuButton(g, cx - 212, cy - 79, cx - 106, cy - 47, "▣ Backpack", 0xFF245A78);
+                menuButton(g, cx + 106, cy - 79, cx + 212, cy - 47, "✿ Collection", 0xFF245A78);
+                menuButton(g, cx - 212, cy - 39, cx - 106, cy - 7, "✦ Bazaar", 0xFF245A78);
+                menuButton(g, cx + 106, cy - 39, cx + 212, cy - 7, "♥ Pets", 0xFF245A78);
+                menuButton(g, cx - 212, cy + 1, cx - 106, cy + 33, "Auction House", 0xFF245A78);
+                menuButton(g, cx + 106, cy + 1, cx + 212, cy + 33, "⚔ Skills", 0xFF245A78);
+                menuButton(g, cx - 212, cy + 41, cx - 106, cy + 73, "Wardrobe", 0xFF245A78);
+                menuButton(g, cx + 106, cy + 41, cx + 212, cy + 73, "⌖ Fast Travel", 0xFF245A78);
             } else {
                 g.centeredText(font, "Click your elf to open its menu", cx, cy + 76, 0xFFB7C9D8);
             }
@@ -105,13 +107,14 @@ public final class SkyBuddyScreen extends Screen {
         if (!settings) {
             if (inside(x, y, cx - 98, cy - 79, cx + 98, cy + 91)) {
                 elfMenuOpen = !elfMenuOpen;
-            } else if (elfMenuOpen
-                    && inside(x, y, cx - 212, cy - 67, cx - 106, cy - 31)) runShortcut("storage");
-            else if (elfMenuOpen && inside(x, y, cx + 106, cy - 67, cx + 212, cy - 31)) runShortcut("bz");
-            else if (elfMenuOpen && inside(x, y, cx - 212, cy - 18, cx - 106, cy + 18)) runShortcut("collection");
-            else if (elfMenuOpen && inside(x, y, cx + 106, cy - 18, cx + 212, cy + 18)) runShortcut("pets");
-            else if (elfMenuOpen && inside(x, y, cx - 212, cy + 31, cx - 106, cy + 67)) runShortcut("skills");
-            else if (elfMenuOpen && inside(x, y, cx + 106, cy + 31, cx + 212, cy + 67)) runShortcut("warp");
+            } else if (elfMenuOpen && inside(x, y, cx - 212, cy - 79, cx - 106, cy - 47)) runShortcut("storage");
+            else if (elfMenuOpen && inside(x, y, cx + 106, cy - 79, cx + 212, cy - 47)) runShortcut("collection");
+            else if (elfMenuOpen && inside(x, y, cx - 212, cy - 39, cx - 106, cy - 7)) runShortcut("bz");
+            else if (elfMenuOpen && inside(x, y, cx + 106, cy - 39, cx + 212, cy - 7)) runShortcut("pets");
+            else if (elfMenuOpen && inside(x, y, cx - 212, cy + 1, cx - 106, cy + 33)) runShortcut("ah");
+            else if (elfMenuOpen && inside(x, y, cx + 106, cy + 1, cx + 212, cy + 33)) runShortcut("skills");
+            else if (elfMenuOpen && inside(x, y, cx - 212, cy + 41, cx - 106, cy + 73)) runShortcut("wardrobe");
+            else if (elfMenuOpen && inside(x, y, cx + 106, cy + 41, cx + 212, cy + 73)) runShortcut("warp");
             else if (inside(x,y,cx-54,cy+103,cx+54,cy+125)) onClose();
         } else {
             if (inside(x,y,cx+88,cy-58,cx+160,cy-34)) SkyBuddyConfig.enabled = !SkyBuddyConfig.enabled;
