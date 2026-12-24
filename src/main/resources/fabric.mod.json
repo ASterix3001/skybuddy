@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "skybuddy",
+  "version": "${version}",
+  "name": "SkyBuddy",
+  "description": "A cosmetic companion HUD and quick-access helper for Hypixel SkyBlock.",
+  "authors": ["SkyBuddy contributors"],
+  "contact": { "sources": "https://github.com/ASterix3001/skybuddy" },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.skybuddy.SkyBuddyClient"] },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": ">=0.152.1"
+  }
+}
