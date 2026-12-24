@@ -19,7 +19,7 @@ public final class SkyBuddyClient implements ClientModInitializer {
                 ScreenMouseEvents.allowMouseClick(screen).register(SkyBuddyInventoryWidget::click);
             }
         });
-        // Hide the crude placeholder model until a proper textured elf model replaces it.
+        SkyBuddyDragonRenderer.register();
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) ->
                 dispatcher.register(ClientCommands.literal("skybuddysettings")
