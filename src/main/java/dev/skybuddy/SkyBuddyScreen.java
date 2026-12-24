@@ -10,7 +10,12 @@ public final class SkyBuddyScreen extends Screen {
     private boolean settings;
 
     public SkyBuddyScreen() {
+        this(false);
+    }
+
+    public SkyBuddyScreen(boolean openSettings) {
         super(Component.literal("SkyBuddy"));
+        this.settings = openSettings;
     }
 
     @Override
@@ -57,18 +62,8 @@ public final class SkyBuddyScreen extends Screen {
     }
 
     private void button(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, String label, int color) {
-        boolean hover = minecraft != null && minecraft.mouseHandler.xpos() >= 0
-                && x1 <= mouseX() && mouseX() <= x2 && y1 <= mouseY() && mouseY() <= y2;
-        g.fill(x1, y1, x2, y2, hover ? 0xFF527FA0 : color);
+        g.fill(x1, y1, x2, y2, color);
         g.centeredText(font, label, (x1 + x2) / 2, y1 + 10, 0xFFFFFFFF);
-    }
-
-    private int mouseX() {
-        return (int) (minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth());
-    }
-
-    private int mouseY() {
-        return (int) (minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight());
     }
 
     private static void panel(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int color) {
