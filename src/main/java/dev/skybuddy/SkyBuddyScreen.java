@@ -39,19 +39,19 @@ public final class SkyBuddyScreen extends Screen {
 
         if (!settings) {
             // The elf is the centrepiece; click it to make its shortcuts pop out.
-            card(g, cx - 104, cy - 79, cx + 104, cy + 91, 0xFF172B43);
+            card(g, cx - 98, cy - 79, cx + 98, cy + 91, 0xFF172B43);
             g.centeredText(font, "YOUR COMPANION", cx, cy - 65, 0xFF8FDFFF);
             g.centeredText(font, "🧝", cx, cy - 13, SkyBuddyConfig.buddyColor);
             g.centeredText(font, "LITTLE ELF", cx, cy + 29, 0xFFEAF7FF);
             g.centeredText(font, SkyBuddyConfig.enabled ? "FOLLOWING YOU" : "RESTING",
                     cx, cy + 47, SkyBuddyConfig.enabled ? 0xFF79E6B0 : 0xFFFFB36B);
             if (elfMenuOpen) {
-                menuButton(g, cx - 184, cy - 67, cx - 48, cy - 31, "▣  Backpack", 0xFF245A78);
-                menuButton(g, cx + 48, cy - 67, cx + 184, cy - 31, "✦  Bazaar", 0xFF245A78);
-                menuButton(g, cx - 184, cy - 18, cx - 48, cy + 18, "✿  Collection", 0xFF245A78);
-                menuButton(g, cx + 48, cy - 18, cx + 184, cy + 18, "♥  Pets", 0xFF245A78);
-                menuButton(g, cx - 184, cy + 31, cx - 48, cy + 67, "⚔  Skills", 0xFF245A78);
-                menuButton(g, cx + 48, cy + 31, cx + 184, cy + 67, "⌖  Fast Travel", 0xFF245A78);
+                menuButton(g, cx - 212, cy - 67, cx - 106, cy - 31, "▣  Backpack", 0xFF245A78);
+                menuButton(g, cx + 106, cy - 67, cx + 212, cy - 31, "✦  Bazaar", 0xFF245A78);
+                menuButton(g, cx - 212, cy - 18, cx - 106, cy + 18, "✿  Collection", 0xFF245A78);
+                menuButton(g, cx + 106, cy - 18, cx + 212, cy + 18, "♥  Pets", 0xFF245A78);
+                menuButton(g, cx - 212, cy + 31, cx - 106, cy + 67, "⚔  Skills", 0xFF245A78);
+                menuButton(g, cx + 106, cy + 31, cx + 212, cy + 67, "⌖  Fast Travel", 0xFF245A78);
             } else {
                 g.centeredText(font, "Click your elf to open its menu", cx, cy + 76, 0xFFB7C9D8);
             }
@@ -103,15 +103,15 @@ public final class SkyBuddyScreen extends Screen {
         int cx = width / 2, cy = height / 2;
 
         if (!settings) {
-            if (inside(x, y, cx - 104, cy - 79, cx + 104, cy + 91)) {
+            if (inside(x, y, cx - 98, cy - 79, cx + 98, cy + 91)) {
                 elfMenuOpen = !elfMenuOpen;
             } else if (elfMenuOpen
-                    && inside(x, y, cx - 184, cy - 67, cx - 48, cy - 31)) runShortcut("storage");
-            else if (elfMenuOpen && inside(x, y, cx + 48, cy - 67, cx + 184, cy - 31)) runShortcut("bz");
-            else if (elfMenuOpen && inside(x, y, cx - 184, cy - 18, cx - 48, cy + 18)) runShortcut("collection");
-            else if (elfMenuOpen && inside(x, y, cx + 48, cy - 18, cx + 184, cy + 18)) runShortcut("pets");
-            else if (elfMenuOpen && inside(x, y, cx - 184, cy + 31, cx - 48, cy + 67)) runShortcut("skills");
-            else if (elfMenuOpen && inside(x, y, cx + 48, cy + 31, cx + 184, cy + 67)) runShortcut("warp");
+                    && inside(x, y, cx - 212, cy - 67, cx - 106, cy - 31)) runShortcut("storage");
+            else if (elfMenuOpen && inside(x, y, cx + 106, cy - 67, cx + 212, cy - 31)) runShortcut("bz");
+            else if (elfMenuOpen && inside(x, y, cx - 212, cy - 18, cx - 106, cy + 18)) runShortcut("collection");
+            else if (elfMenuOpen && inside(x, y, cx + 106, cy - 18, cx + 212, cy + 18)) runShortcut("pets");
+            else if (elfMenuOpen && inside(x, y, cx - 212, cy + 31, cx - 106, cy + 67)) runShortcut("skills");
+            else if (elfMenuOpen && inside(x, y, cx + 106, cy + 31, cx + 212, cy + 67)) runShortcut("warp");
             else if (inside(x,y,cx-54,cy+103,cx+54,cy+125)) onClose();
         } else {
             if (inside(x,y,cx+88,cy-58,cx+160,cy-34)) SkyBuddyConfig.enabled = !SkyBuddyConfig.enabled;
