@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** Small companion button and pop-out action panel attached to the player inventory. */
+/** Small elf button and pop-out action panel attached to the player inventory. */
 public final class SkyBuddyInventoryWidget {
     private static final Map<Screen, Boolean> OPEN = new WeakHashMap<>();
     private static final String[] LABELS = {"▣  Backpack", "✦  Bazaar", "◉  Profile", "⚔  Skills", "⌖  Fast Travel", "⚙  Settings"};
@@ -37,7 +37,7 @@ public final class SkyBuddyInventoryWidget {
         g.fill(x - 2, y - 2, x + 24, y + 24, 0xFF071321);
         g.fill(x - 1, y - 1, x + 23, y + 23, 0xFF55C9F2);
         g.fill(x, y, x + 22, y + 22, 0xFF17334D);
-        g.centeredText(Minecraft.getInstance().font, "🐉", x + 11, y + 6, 0xFFFFFFFF);
+        g.centeredText(Minecraft.getInstance().font, "🧝", x + 11, y + 6, 0xFFFFFFFF);
 
         if (!open) return;
         int px = Math.max(4, Math.min(screen.width - 116, x + 27));
