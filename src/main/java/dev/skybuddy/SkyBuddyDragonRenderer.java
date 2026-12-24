@@ -35,27 +35,48 @@ public final class SkyBuddyDragonRenderer {
     }
 
     private static void drawRobot(PoseStack.Pose p,VertexConsumer v,int accent){
-        int metal=0xFF8299A8,light=0xFFB9CBD5,dark=0xFF405766,black=0xFF172B39,glow=0xFF42E8FF;
-        // Oversized square head and compact, chunky body; front is +Z.
-        cube(p,v,-0.29F,0.36F,-0.22F,0.29F,0.90F,0.22F,metal);
-        cube(p,v,-0.24F,0.42F,0.205F,0.24F,0.84F,0.245F,light);
-        cube(p,v,-0.17F,0.60F,0.249F,-0.055F,0.70F,0.27F,glow);
-        cube(p,v,0.055F,0.60F,0.249F,0.17F,0.70F,0.27F,glow);
-        cube(p,v,-0.08F,0.48F,0.25F,0.08F,0.515F,0.27F,dark);
-        cube(p,v,-0.36F,0.57F,-0.08F,-0.29F,0.73F,0.08F,dark);
-        cube(p,v,0.29F,0.57F,-0.08F,0.36F,0.73F,0.08F,dark);
-        cube(p,v,-0.21F,-0.10F,-0.17F,0.21F,0.34F,0.17F,dark);
-        cube(p,v,-0.18F,-0.06F,0.175F,0.18F,0.28F,0.205F,accent);
-        cube(p,v,-0.075F,0.04F,0.207F,0.075F,0.18F,0.225F,glow);
-        cube(p,v,-0.39F,-0.04F,-0.08F,-0.22F,0.24F,0.09F,metal);
-        cube(p,v,0.22F,-0.04F,-0.08F,0.39F,0.24F,0.09F,metal);
-        cube(p,v,-0.18F,-0.31F,-0.12F,-0.035F,-0.09F,0.12F,metal);
-        cube(p,v,0.035F,-0.31F,-0.12F,0.18F,-0.09F,0.12F,metal);
-        cube(p,v,-0.21F,-0.34F,-0.13F,-0.02F,-0.29F,0.15F,glow);
-        cube(p,v,0.02F,-0.34F,-0.13F,0.21F,-0.29F,0.15F,glow);
-        // Small antenna.
-        cube(p,v,-0.035F,0.90F,-0.035F,0.035F,1.00F,0.035F,dark);
-        cube(p,v,-0.075F,1.00F,-0.075F,0.075F,1.075F,0.075F,glow);
+        int shell=0xFF91A9B8,light=0xFFD4E0E7,dark=0xFF405766,glow=0xFF42E8FF;
+        int pink=0xFFFF9DBB,black=0xFF172B39,white=0xFFFFFFFF;
+        // Floating pixel robot cat; front faces +Z.
+        // Stepped ears with pink inner pixels.
+        cube(p,v,-0.34F,0.82F,-0.12F,-0.16F,1.08F,0.12F,dark);
+        cube(p,v,-0.30F,0.88F,0.105F,-0.19F,1.00F,0.14F,pink);
+        cube(p,v,0.16F,0.82F,-0.12F,0.34F,1.08F,0.12F,dark);
+        cube(p,v,0.19F,0.88F,0.105F,0.30F,1.00F,0.14F,pink);
+        // Big square head and face plate.
+        cube(p,v,-0.36F,0.36F,-0.22F,0.36F,0.88F,0.22F,shell);
+        cube(p,v,-0.30F,0.43F,0.205F,0.30F,0.82F,0.25F,light);
+        // Glowing eyes and pixel highlights.
+        cube(p,v,-0.22F,0.61F,0.25F,-0.09F,0.72F,0.275F,glow);
+        cube(p,v,0.09F,0.61F,0.25F,0.22F,0.72F,0.275F,glow);
+        cube(p,v,-0.19F,0.68F,0.276F,-0.15F,0.71F,0.284F,white);
+        cube(p,v,0.12F,0.68F,0.276F,0.16F,0.71F,0.284F,white);
+        // Pink nose and little mouth.
+        cube(p,v,-0.045F,0.53F,0.255F,0.045F,0.59F,0.285F,pink);
+        cube(p,v,-0.018F,0.48F,0.26F,0.018F,0.52F,0.28F,black);
+        // Pixel whiskers.
+        cube(p,v,-0.48F,0.56F,0.245F,-0.28F,0.585F,0.27F,dark);
+        cube(p,v,-0.47F,0.50F,0.245F,-0.29F,0.525F,0.27F,dark);
+        cube(p,v,0.28F,0.56F,0.245F,0.48F,0.585F,0.27F,dark);
+        cube(p,v,0.29F,0.50F,0.245F,0.47F,0.525F,0.27F,dark);
+        // Compact chest with glowing core.
+        cube(p,v,-0.25F,-0.12F,-0.18F,0.25F,0.39F,0.18F,dark);
+        cube(p,v,-0.21F,-0.07F,0.185F,0.21F,0.32F,0.215F,accent);
+        cube(p,v,-0.075F,0.04F,0.218F,0.075F,0.20F,0.24F,glow);
+        // Stubby arms and paws.
+        cube(p,v,-0.39F,-0.03F,-0.10F,-0.25F,0.25F,0.11F,shell);
+        cube(p,v,0.25F,-0.03F,-0.10F,0.39F,0.25F,0.11F,shell);
+        cube(p,v,-0.42F,-0.09F,0.02F,-0.23F,0.02F,0.17F,dark);
+        cube(p,v,0.23F,-0.09F,0.02F,0.42F,0.02F,0.17F,dark);
+        // Short legs and luminous feet.
+        cube(p,v,-0.19F,-0.32F,-0.12F,-0.035F,-0.10F,0.12F,shell);
+        cube(p,v,0.035F,-0.32F,-0.12F,0.19F,-0.10F,0.12F,shell);
+        cube(p,v,-0.22F,-0.36F,-0.15F,-0.015F,-0.29F,0.16F,glow);
+        cube(p,v,0.015F,-0.36F,-0.15F,0.22F,-0.29F,0.16F,glow);
+        // Curled pixel tail behind the right side.
+        cube(p,v,0.28F,0.02F,-0.28F,0.42F,0.15F,-0.17F,dark);
+        cube(p,v,0.37F,0.13F,-0.36F,0.49F,0.29F,-0.24F,shell);
+        cube(p,v,0.42F,0.27F,-0.37F,0.55F,0.40F,-0.25F,glow);
     }
 
     private static void cube(PoseStack.Pose p,VertexConsumer v,float x0,float y0,float z0,float x1,float y1,float z1,int c){
