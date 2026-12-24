@@ -23,7 +23,7 @@ public final class SkyBuddyDragonRenderer {
             double distance = 1.45 * SkyBuddyConfig.scale / 100.0;
             double x = player.getX() - Math.sin(yaw) * distance + Math.cos(yaw) * 0.88;
             double z = player.getZ() + Math.cos(yaw) * distance + Math.sin(yaw) * 0.88;
-            double bob = Math.sin((player.tickCount + context.tickCounter().getGameTimeDeltaPartialTick(false)) * 0.10) * 0.10;
+            double bob = Math.sin(player.tickCount * 0.10) * 0.10;
             double y = player.getY() + 1.18 + bob;
 
             PoseStack stack = context.poseStack();
