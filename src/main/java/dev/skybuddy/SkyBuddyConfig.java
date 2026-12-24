@@ -31,7 +31,7 @@ public final class SkyBuddyConfig {
             p.load(reader);
             enabled = Boolean.parseBoolean(p.getProperty("enabled", "true"));
             backpackShortcut = Boolean.parseBoolean(p.getProperty("backpackShortcut", "true"));
-            buddyColor = Integer.decode(p.getProperty("buddyColor", "0xFF75D7FF"));
+            buddyColor = (int) Long.parseLong(p.getProperty("buddyColor", "0xFF75D7FF").replace("0x", ""), 16);
             scale = clamp(Integer.parseInt(p.getProperty("scale", "100")), 60, 160);
             offsetX = clamp(Integer.parseInt(p.getProperty("offsetX", "0")), -300, 300);
             offsetY = clamp(Integer.parseInt(p.getProperty("offsetY", "0")), -200, 200);
