@@ -89,7 +89,14 @@ public final class SkyBuddyScreen extends Screen {
             if (inside(x, y, cx + 74, cy - 58, cx + 130, cy - 32)) SkyBuddyConfig.enabled = !SkyBuddyConfig.enabled;
             else if (inside(x, y, cx + 74, cy - 28, cx + 130, cy - 2)) SkyBuddyConfig.backpackShortcut = !SkyBuddyConfig.backpackShortcut;
             else if (inside(x, y, cx + 74, cy + 2, cx + 130, cy + 28)) SkyBuddyConfig.scale = SkyBuddyConfig.scale >= 140 ? 80 : SkyBuddyConfig.scale + 20;
-            else if (inside(x, y, cx + 74, cy + 32, cx + 130, cy + 58)) SkyBuddyConfig.skin = SkyBuddyConfig.skin.equals("Cloud") ? "Star" : SkyBuddyConfig.skin.equals("Star") ? "Slime" : "Cloud";
+            else if (inside(x, y, cx + 74, cy + 32, cx + 130, cy + 58)) {
+                SkyBuddyConfig.skin = SkyBuddyConfig.skin.equals("Cloud") ? "Star" : SkyBuddyConfig.skin.equals("Star") ? "Slime" : "Cloud";
+                SkyBuddyConfig.buddyColor = switch (SkyBuddyConfig.skin) {
+                    case "Star" -> 0xFFFFD66B;
+                    case "Slime" -> 0xFF76E6A5;
+                    default -> 0xFF75D7FF;
+                };
+            }
             else if (inside(x, y, cx - 58, cy + 72, cx + 58, cy + 98)) settings = false;
             SkyBuddyConfig.save();
         }
