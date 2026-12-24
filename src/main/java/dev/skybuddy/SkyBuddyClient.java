@@ -10,6 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
@@ -94,8 +95,11 @@ public final class SkyBuddyClient implements ClientModInitializer {
                 case "Slime" -> "slime";
                 default -> "allay";
             };
-            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(
-                    ResourceLocation.withDefaultNamespace(entityId));
+            EntityType<?> type = switch (entityId) {
+                case "vex" -> EntityTypes.VEX;
+                case "slime" -> EntityTypes.SLIME;
+                default -> EntityTypes.ALLAY;
+            };
             Mob created = (Mob) type.create(client.level, EntitySpawnReason.TRIGGERED);
             if (created == null) return;
             follower = created;
