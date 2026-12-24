@@ -93,11 +93,13 @@ public final class SkyBuddyClient implements ClientModInitializer {
                 default -> EntityType.ALLAY;
             };
             Mob created = (Mob) type.create(client.level, EntitySpawnReason.TRIGGERED);
+            if (created == null) created = EntityType.ALLAY.create(client.level, EntitySpawnReason.TRIGGERED);
             if (created == null) return;
             follower = created;
             followerLevel = client.level;
             followerSkin = SkyBuddyConfig.skin;
             follower.setNoAi(true);
+            follower.setPersistenceRequired();
             follower.setInvulnerable(true);
             follower.setNoGravity(true);
             follower.setSilent(true);
