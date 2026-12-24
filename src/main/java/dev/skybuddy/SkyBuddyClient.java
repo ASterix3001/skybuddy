@@ -81,6 +81,14 @@ public final class SkyBuddyClient implements ClientModInitializer {
     }
 
     private static void tickFollower(Minecraft client) {
+        // Never insert a locally-created entity into a remote multiplayer ClientLevel.
+        // This avoids entity-ID collisions and compatibility problems with server packets
+        // and other client mods. The quick menu and commands remain available online.
+        if (client.getCurrentServer() != null) {
+            removeFollower();
+            return;
+        }
+
         if (!SkyBuddyConfig.enabled || client.player == null || client.level == null) {
             removeFollower();
             return;
@@ -88,14 +96,9 @@ public final class SkyBuddyClient implements ClientModInitializer {
 
         if (follower == null || followerLevel != client.level || !followerSkin.equals(SkyBuddyConfig.skin)) {
             removeFollower();
-            String entityId = switch (SkyBuddyConfig.skin) {
-                case "Star" -> "vex";
-                case "Slime" -> "slime";
-                default -> "allay";
-            };
-            EntityType<?> type = switch (entityId) {
-                case "vex" -> EntityTypes.VEX;
-                case "slime" -> EntityTypes.SLIME;
+            EntityType<?> type = switch (SkyBuddyConfig.skin) {
+                case "Star" -> EntityTypes.VEX;
+                case "Slime" -> EntityTypes.SLIME;
                 default -> EntityTypes.ALLAY;
             };
             Mob created = (Mob) type.create(client.level, EntitySpawnReason.TRIGGERED);
