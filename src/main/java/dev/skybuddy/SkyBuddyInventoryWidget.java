@@ -34,7 +34,7 @@ public final class SkyBuddyInventoryWidget {
         if (!supports(screen) || event.button() != 0) return true;
         int x = panelX(screen), y = panelY(screen);
         int mx = (int) event.x(), my = (int) event.y();
-        if (mx < x - 2 || mx > x + 112 || my < y - 2 || my > y + 132) return true;
+        if (mx < x - 2 || mx > x + 132 || my < y - 2 || my > y + 132) return true;
         int index = (my - (y + 27)) / 16;
         if (index >= 0 && index < COMMANDS.length && my >= y + 27 && my <= y + 27 + 6 * 16) {
             if (index == 0 && !SkyBuddyConfig.backpackShortcut) Minecraft.getInstance().gui.setScreen(null);
