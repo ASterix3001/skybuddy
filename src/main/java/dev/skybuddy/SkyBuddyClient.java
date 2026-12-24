@@ -3,14 +3,19 @@ package dev.skybuddy;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
 
 public final class SkyBuddyClient implements ClientModInitializer {
-    private static int animationTick;
+    private static Mob follower;
+    private static ClientLevel followerLevel;
+    private static String followerSkin = "";
 
     @Override
     public void onInitializeClient() {
@@ -63,33 +68,67 @@ public final class SkyBuddyClient implements ClientModInitializer {
                 )
         );
 
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("skybuddy", "companion"),
-                (graphics, deltaTracker) -> renderBuddy(graphics));
+        ClientTickEvents.END_CLIENT_TICK.register(SkyBuddyClient::tickFollower);
     }
 
     private static int moveBuddy(int dx, int dy, net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source) {
         SkyBuddyConfig.offsetX = Math.max(-300, Math.min(300, SkyBuddyConfig.offsetX + dx));
         SkyBuddyConfig.offsetY = Math.max(-200, Math.min(200, SkyBuddyConfig.offsetY + dy));
         SkyBuddyConfig.save();
-        source.sendFeedback(Component.literal("§bSkyBuddy position updated."));
+        source.sendFeedback(Component.literal("§bSkyBuddy HUD position updated."));
         return 1;
     }
 
-    private static void renderBuddy(GuiGraphicsExtractor g) {
-        if (!SkyBuddyConfig.enabled || Minecraft.getInstance().player == null) return;
-        animationTick++;
-        int scale = SkyBuddyConfig.scale;
-        int size = 28 * scale / 100;
-        int x = g.guiWidth() - size - 18 + SkyBuddyConfig.offsetX;
-        int y = g.guiHeight() - size - 58 + SkyBuddyConfig.offsetY + (int)(Math.sin(animationTick * 0.08) * 2);
-        int color = SkyBuddyConfig.buddyColor;
-        int shade = (color & 0xFFFEFEFE) >>> 1;
-        g.fill(x + size / 4, y, x + size * 3 / 4, y + size / 5, 0xFFEDF8FF);
-        g.fill(x + size / 6, y + size / 6, x + size * 5 / 6, y + size * 4 / 5, color);
-        g.fill(x + size / 6, y + size * 4 / 5, x + size / 3, y + size, shade);
-        g.fill(x + size * 2 / 3, y + size * 4 / 5, x + size * 5 / 6, y + size, shade);
-        g.fill(x + size / 3, y + size / 3, x + size * 2 / 5, y + size * 9 / 20, 0xFF142033);
-        g.fill(x + size * 3 / 5, y + size / 3, x + size * 2 / 3, y + size * 9 / 20, 0xFF142033);
-        g.text(Minecraft.getInstance().font, "SkyBuddy", x - 6, y + size + 2, 0xFFEAF7FF);
+    private static void tickFollower(Minecraft client) {
+        if (!SkyBuddyConfig.enabled || client.player == null || client.level == null) {
+            removeFollower();
+            return;
+        }
+
+        if (follower == null || followerLevel != client.level || !followerSkin.equals(SkyBuddyConfig.skin)) {
+            removeFollower();
+            EntityType<?> type = switch (SkyBuddyConfig.skin) {
+                case "Star" -> EntityType.VEX;
+                case "Slime" -> EntityType.SLIME;
+                default -> EntityType.ALLAY;
+            };
+            Mob created = (Mob) type.create(client.level, EntitySpawnReason.TRIGGERED);
+            if (created == null) return;
+            follower = created;
+            followerLevel = client.level;
+            followerSkin = SkyBuddyConfig.skin;
+            follower.setNoAi(true);
+            follower.setInvulnerable(true);
+            follower.setNoGravity(true);
+            follower.setSilent(true);
+            follower.setCustomName(Component.literal("SkyBuddy"));
+            follower.setCustomNameVisible(false);
+            follower.setDeltaMovement(Vec3.ZERO);
+            followerLevel.addEntity(follower);
+        }
+
+        float yaw = client.player.getYRot() * ((float) Math.PI / 180.0F);
+        double behindX = -Math.sin(yaw) * 1.25;
+        double behindZ = Math.cos(yaw) * 1.25;
+        double sideX = Math.cos(yaw) * 0.65;
+        double sideZ = Math.sin(yaw) * 0.65;
+        double bob = Math.sin(client.player.tickCount * 0.12) * 0.12;
+        follower.setPos(
+                client.player.getX() + behindX + sideX,
+                client.player.getY() + 0.35 + bob,
+                client.player.getZ() + behindZ + sideZ
+        );
+        follower.setYRot(client.player.getYRot());
+        follower.setXRot(0.0F);
+        follower.setDeltaMovement(Vec3.ZERO);
+    }
+
+    private static void removeFollower() {
+        if (follower != null) {
+            follower.discard();
+            follower = null;
+            followerLevel = null;
+            followerSkin = "";
+        }
     }
 }
