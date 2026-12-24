@@ -1,34 +1,39 @@
 # SkyBuddy
 
-A client-side Fabric companion project for Minecraft Java 26.2.
+A client-side Fabric helper for Minecraft Java 26.2.
 
-## Current milestone (0.1.0)
+## Implemented in 0.2.0
 
-- Fabric client mod metadata and Java 25 toolchain.
-- Client-side command: `/skybuddy`.
-- Subcommands: `/skybuddy on`, `/skybuddy off`, and `/skybuddy toggle`.
-- Commands execute locally and do not send custom server packets or automate gameplay.
+- `/skybuddy` opens the SkyBuddy quick-access screen.
+- `/skybuddy settings` opens its settings view.
+- `/skybuddy on`, `/skybuddy off`, and `/skybuddy toggle` control visibility.
+- An animated, blocky HUD mascot appears above the hotbar.
+- Settings are saved in `.minecraft/config/skybuddy.properties`.
+- Backpack shortcut can be disabled; buddy visibility, size and skin selection are configurable.
+- Quick-access buttons send the corresponding command to the connected server.
 
-This is the foundation milestone, not the finished 3D pet/radial menu yet. The companion renderer, radial screen, appearance settings, and SkyBlock shortcut integrations remain planned work.
+## Commands
 
-## Controls
+| Command | Result |
+| --- | --- |
+| `/skybuddy` | Open quick access |
+| `/skybuddy settings` | Open settings |
+| `/skybuddy on` | Show HUD buddy |
+| `/skybuddy off` | Hide HUD buddy |
+| `/skybuddy toggle` | Toggle HUD buddy |
 
-Open chat and run `/skybuddy` to enable SkyBuddy. Use `/skybuddy off` to hide/disable it, `/skybuddy on` to enable it, or `/skybuddy toggle` to switch its state.
+## Quick-access actions
 
-## Build locally
+The menu currently sends these server commands when clicked: Backpack `/storage`, Bazaar `/bz`, Profile `/profile`, Skills `/skills`, Fast Travel `/warp`. These aliases depend on the server and may differ outside Hypixel SkyBlock.
 
-1. Install a Java 25 JDK.
-2. Open this repository in IntelliJ IDEA or another Gradle IDE.
-3. Run `gradle build`.
-4. Find the mod JAR in `build/libs/skybuddy-0.1.0.jar`.
-5. Install Fabric Loader for Minecraft 26.2, then put the JAR in `.minecraft/mods`.
+## Build
 
-Fabric API is required and must also be installed.
+Requirements: Java 25, Minecraft 26.2, Fabric Loader 0.19.3 or newer, and Fabric API for 26.2.
 
-## Roadmap
+Run `gradle build`. The output JAR is in `build/libs/`.
 
-- [ ] Render a small companion beside the HUD/player.
-- [ ] Clickable radial menu.
-- [ ] Inventory settings screen.
-- [ ] Buddy skins, scale, colors, and idle animations.
-- [ ] Safe shortcut links for supported SkyBlock menus.
+GitHub Actions builds the project on pushes to `main` and uploads the JAR as the `SkyBuddy-Minecraft-26.2` artifact.
+
+## Current scope
+
+This release is a working HUD companion and quick-access UI foundation. The mascot is currently a 2D HUD sprite with a bobbing animation; it is not yet a 3D entity walking beside the player in the world. The radial wheel, actual 3D follower model, richer skin textures/animations, and finer position/color controls are still in development.
