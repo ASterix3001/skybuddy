@@ -87,7 +87,7 @@ public final class SkyBuddyDragonRenderer {
 
         // Two stubby legs and boots, always pointing down: the elf stands on the ground.
         ellipsoid(pose, out, -0.13F, -0.255F + step, 0.015F, 0.095F, 0.14F, 0.10F, tunic, 8, 5);
-        ellipsoid(pose, out, 0.13F, -0.255F - step, 0.015F, 0.095F, 0.14F, tunic, 8, 5);
+        ellipsoid(pose, out, 0.13F, -0.255F - step, 0.015F, 0.095F, 0.14F, 0.10F, tunic, 8, 5);
         ellipsoid(pose, out, -0.13F, -0.365F + step, 0.065F, 0.105F, 0.065F, 0.14F, boots, 8, 5);
         ellipsoid(pose, out, 0.13F, -0.365F - step, 0.065F, 0.105F, 0.065F, 0.14F, boots, 8, 5);
     }
