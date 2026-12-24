@@ -23,16 +23,16 @@ public final class SkyBuddyDragonRenderer {
             double distance = 1.45 * SkyBuddyConfig.scale / 100.0;
             double x = player.getX() - Math.sin(yaw) * distance + Math.cos(yaw) * 0.88;
             double z = player.getZ() + Math.cos(yaw) * distance + Math.sin(yaw) * 0.88;
-            double y = player.getY() + 0.34;
+            double y = player.getY() + 0.43;
 
             PoseStack stack = context.poseStack();
             stack.pushPose();
             stack.translate(x - camera.x, y - camera.y, z - camera.z);
             stack.mulPose(Axis.YP.rotation(-yaw));
-            stack.scale(0.78F, 0.78F, 0.78F);
+            stack.scale(0.82F, 0.82F, 0.82F);
 
             float time = player.tickCount;
-            float step = (float) Math.sin(time * 0.34F) * (player.getDeltaMovement().horizontalDistanceSqr() > 0.0025 ? 0.10F : 0.015F);
+            float step = (float) Math.sin(time * 0.34F) * (player.getDeltaMovement().horizontalDistanceSqr() > 0.0025 ? 0.045F : 0.006F);
             context.submitNodeCollector().submitCustomGeometry(
                     stack, RenderTypes.debugFilledBox(),
                     (pose, out) -> drawElf(pose, out, step, SkyBuddyConfig.buddyColor)
@@ -56,11 +56,13 @@ public final class SkyBuddyDragonRenderer {
         ellipsoid(pose, out, 0, -0.035F, 0.205F, 0.19F, 0.16F, 0.075F, tunicLight, 10, 6);
         ellipsoid(pose, out, 0, 0.47F, 0.035F, 0.285F, 0.285F, 0.245F, skin, 12, 8);
 
-        // Pointy elf ears sticking out from the sides.
-        ellipsoid(pose, out, -0.345F, 0.49F, 0.02F, 0.16F, 0.075F, 0.09F, skin, 8, 5);
-        ellipsoid(pose, out, 0.345F, 0.49F, 0.02F, 0.16F, 0.075F, 0.09F, skin, 8, 5);
-        ellipsoid(pose, out, -0.39F, 0.50F, 0.055F, 0.09F, 0.035F, 0.045F, skinShadow, 8, 4);
-        ellipsoid(pose, out, 0.39F, 0.50F, 0.055F, 0.09F, 0.035F, 0.045F, skinShadow, 8, 4);
+        // Short pointed ears with rounded bases.
+        ellipsoid(pose, out, -0.315F, 0.475F, 0.015F, 0.105F, 0.070F, 0.075F, skin, 10, 6);
+        ellipsoid(pose, out, 0.315F, 0.475F, 0.015F, 0.105F, 0.070F, 0.075F, skin, 10, 6);
+        triangle(pose, out, -0.36F, 0.49F, 0.025F, -0.54F, 0.58F, 0.00F, -0.34F, 0.43F, 0.035F, skin);
+        triangle(pose, out, 0.36F, 0.49F, 0.025F, 0.54F, 0.58F, 0.00F, 0.34F, 0.43F, 0.035F, skin);
+        triangle(pose, out, -0.37F, 0.49F, 0.045F, -0.49F, 0.55F, 0.025F, -0.35F, 0.455F, 0.05F, skinShadow);
+        triangle(pose, out, 0.37F, 0.49F, 0.045F, 0.49F, 0.55F, 0.025F, 0.35F, 0.455F, 0.05F, skinShadow);
 
         // Fluffy hair framing the face and a little pointed green elf cap.
         ellipsoid(pose, out, 0, 0.69F, -0.025F, 0.285F, 0.12F, 0.235F, hair, 10, 5);
@@ -71,8 +73,8 @@ public final class SkyBuddyDragonRenderer {
         ellipsoid(pose, out, 0, 0.955F, -0.055F, 0.045F, 0.09F, 0.045F, accent, 8, 4);
 
         // Big friendly eyes, tiny nose, and rosy cheeks.
-        ellipsoid(pose, out, -0.105F, 0.50F, 0.257F, 0.043F, 0.060F, 0.025F, eye, 8, 5);
-        ellipsoid(pose, out, 0.105F, 0.50F, 0.257F, 0.043F, 0.060F, 0.025F, eye, 8, 5);
+        ellipsoid(pose, out, -0.105F, 0.50F, 0.269F, 0.047F, 0.061F, 0.025F, eye, 10, 6);
+        ellipsoid(pose, out, 0.105F, 0.50F, 0.269F, 0.047F, 0.061F, 0.025F, eye, 10, 6);
         ellipsoid(pose, out, -0.117F, 0.523F, 0.279F, 0.014F, 0.018F, 0.009F, shine, 6, 4);
         ellipsoid(pose, out, 0.093F, 0.523F, 0.279F, 0.014F, 0.018F, 0.009F, shine, 6, 4);
         ellipsoid(pose, out, 0, 0.425F, 0.278F, 0.025F, 0.022F, 0.018F, skinShadow, 6, 4);
@@ -90,6 +92,14 @@ public final class SkyBuddyDragonRenderer {
         ellipsoid(pose, out, 0.13F, -0.255F - step, 0.015F, 0.095F, 0.14F, 0.10F, tunic, 8, 5);
         ellipsoid(pose, out, -0.13F, -0.365F + step, 0.065F, 0.105F, 0.065F, 0.14F, boots, 8, 5);
         ellipsoid(pose, out, 0.13F, -0.365F - step, 0.065F, 0.105F, 0.065F, 0.14F, boots, 8, 5);
+    }
+
+    private static void triangle(PoseStack.Pose pose, VertexConsumer out,
+                                 float ax, float ay, float az, float bx, float by, float bz,
+                                 float cx, float cy, float cz, int color) {
+        out.addVertex(pose, ax, ay, az).setColor(color);
+        out.addVertex(pose, bx, by, bz).setColor(color);
+        out.addVertex(pose, cx, cy, cz).setColor(color);
     }
 
     /** Low-poly smooth ellipsoid, much softer than the old collection of cubes. */
