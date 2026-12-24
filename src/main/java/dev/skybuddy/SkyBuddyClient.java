@@ -3,7 +3,7 @@ package dev.skybuddy;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.Minecraft;\nimport net.minecraft.client.gui.screens.inventory.InventoryScreen;\nimport net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;\nimport net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.network.chat.Component;
 
 public final class SkyBuddyClient implements ClientModInitializer {
@@ -11,6 +11,14 @@ public final class SkyBuddyClient implements ClientModInitializer {
     public void onInitializeClient() {
         SkyBuddyConfig.load();
         SkyBuddyDragonRenderer.register();
+
+        // Attach the compact dragon button to the player's own inventory only.
+        ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
+            if (screen instanceof InventoryScreen) {
+                ScreenEvents.afterExtract(screen).register(SkyBuddyInventoryWidget::render);
+                ScreenMouseEvents.allowMouseClick(screen).register(SkyBuddyInventoryWidget::click);
+            }
+        });
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) ->
                 dispatcher.register(ClientCommands.literal("skybuddy")
