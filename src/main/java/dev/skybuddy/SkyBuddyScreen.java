@@ -109,7 +109,6 @@ public final class SkyBuddyScreen extends Screen {
 
     private void runShortcut(String command) {
         if (command.equals("storage") && !SkyBuddyConfig.backpackShortcut) {
-            Minecraft.getInstance().player.displayClientMessage(Component.literal("Backpack shortcut is disabled in SkyBuddy settings."), false);
             return;
         }
         if (Minecraft.getInstance().player != null) {
