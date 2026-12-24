@@ -6,7 +6,9 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
@@ -87,13 +89,14 @@ public final class SkyBuddyClient implements ClientModInitializer {
 
         if (follower == null || followerLevel != client.level || !followerSkin.equals(SkyBuddyConfig.skin)) {
             removeFollower();
-            EntityType<?> type = switch (SkyBuddyConfig.skin) {
-                case "Star" -> EntityType.VEX;
-                case "Slime" -> EntityType.SLIME;
-                default -> EntityType.ALLAY;
+            String entityId = switch (SkyBuddyConfig.skin) {
+                case "Star" -> "vex";
+                case "Slime" -> "slime";
+                default -> "allay";
             };
+            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(
+                    ResourceLocation.withDefaultNamespace(entityId));
             Mob created = (Mob) type.create(client.level, EntitySpawnReason.TRIGGERED);
-            if (created == null) created = EntityType.ALLAY.create(client.level, EntitySpawnReason.TRIGGERED);
             if (created == null) return;
             follower = created;
             followerLevel = client.level;
