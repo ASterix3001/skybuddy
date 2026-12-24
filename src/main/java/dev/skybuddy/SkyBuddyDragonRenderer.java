@@ -36,7 +36,7 @@ public final class SkyBuddyDragonRenderer {
             float flap = (float) Math.sin(time * 0.38F) * 0.30F;
             float tailWag = (float) Math.sin(time * 0.16F) * 0.08F;
             context.submitNodeCollector().submitCustomGeometry(
-                    stack, RenderTypes.debugQuads(),
+                    stack, RenderTypes.debugFilledBox(),
                     (pose, out) -> drawDragon(pose, out, flap, tailWag, SkyBuddyConfig.buddyColor)
             );
             stack.popPose();
