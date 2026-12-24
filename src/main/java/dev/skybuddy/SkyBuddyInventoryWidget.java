@@ -30,7 +30,7 @@ public final class SkyBuddyInventoryWidget {
         return screen.height / 2 - 78;
     }
 
-    public static void render(Screen screen, GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    public static void render(Screen screen, GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         if (!supports(screen)) return;
         int x = buttonX(screen), y = buttonY(screen);
         boolean open = OPEN.getOrDefault(screen, false);
