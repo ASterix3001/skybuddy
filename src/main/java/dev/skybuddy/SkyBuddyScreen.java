@@ -32,15 +32,15 @@ public final class SkyBuddyScreen extends Screen {
 
         panel(g, cx - 220, cy - 132, cx + 220, cy + 132);
         g.centeredText(font, "SKYBUDDY", cx, cy - 116, 0xFFF4FAFF);
-        g.centeredText(font, settings ? "DRAGON CONTROL DECK" : "YOUR LITTLE SKY COMPANION",
+        g.centeredText(font, settings ? "ELF CONTROL DECK" : "YOUR LITTLE SKY COMPANION",
                 cx, cy - 99, 0xFF8FDFFF);
         g.fill(cx - 190, cy - 88, cx + 190, cy - 87, 0x665AC8F4);
 
         if (!settings) {
-            // Dragon preview panel.
+            // Elf preview panel.
             card(g, cx - 195, cy - 70, cx - 48, cy + 88, 0xFF172B43);
-            g.centeredText(font, "🐉", cx - 121, cy - 35, SkyBuddyConfig.buddyColor);
-            g.centeredText(font, "SKY DRAGON", cx - 121, cy + 22, 0xFFEAF7FF);
+            g.centeredText(font, "🧝", cx - 121, cy - 35, SkyBuddyConfig.buddyColor);
+            g.centeredText(font, "LITTLE ELF", cx - 121, cy + 22, 0xFFEAF7FF);
             g.centeredText(font, SkyBuddyConfig.enabled ? "FOLLOWING YOU" : "RESTING",
                     cx - 121, cy + 40, SkyBuddyConfig.enabled ? 0xFF79E6B0 : 0xFFFFB36B);
 
@@ -54,11 +54,11 @@ public final class SkyBuddyScreen extends Screen {
             g.centeredText(font, "Settings: /skybuddysettings  •  ESC to close", cx + 72, cy + 94, 0xFF9FB5CA);
         } else {
             card(g, cx - 185, cy - 70, cx + 185, cy + 88, 0xFF172B43);
-            settingRow(g, cx - 160, cy - 48, "Dragon companion", SkyBuddyConfig.enabled ? "ON" : "OFF",
+            settingRow(g, cx - 160, cy - 48, "Elf companion", SkyBuddyConfig.enabled ? "ON" : "OFF",
                     SkyBuddyConfig.enabled ? 0xFF79E6B0 : 0xFFFFB36B);
             settingRow(g, cx - 160, cy - 10, "Backpack shortcut", SkyBuddyConfig.backpackShortcut ? "ON" : "OFF", 0xFF8FDFFF);
             settingRow(g, cx - 160, cy + 28, "Follow distance", SkyBuddyConfig.scale + "%", 0xFF8FDFFF);
-            settingRow(g, cx - 160, cy + 66, "Dragon color", SkyBuddyConfig.skin, SkyBuddyConfig.buddyColor);
+            settingRow(g, cx - 160, cy + 66, "Elf colors", SkyBuddyConfig.skin, SkyBuddyConfig.buddyColor);
             menuButton(g, cx + 88, cy - 58, cx + 160, cy - 34, "Toggle", 0xFF245A78);
             menuButton(g, cx + 88, cy - 20, cx + 160, cy + 4, "Toggle", 0xFF245A78);
             menuButton(g, cx + 88, cy + 18, cx + 160, cy + 42, "- / +", 0xFF245A78);
