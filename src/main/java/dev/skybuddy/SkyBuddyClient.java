@@ -46,7 +46,7 @@ public final class SkyBuddyClient implements ClientModInitializer {
                         }))
                         .then(ClientCommands.literal("settings").executes(context -> {
                             Minecraft.getInstance().execute(() ->
-                                    Minecraft.getInstance().gui.setScreen(new SkyBuddyScreen()));
+                                    Minecraft.getInstance().gui.setScreen(new SkyBuddyScreen(true)));
                             return 1;
                         }))
                 )
